@@ -92,7 +92,7 @@
             // 
             // Nombre
             // 
-            Nombre.Location = new Point(35, 145);
+            Nombre.Location = new Point(339, 157);
             Nombre.Name = "Nombre";
             Nombre.Size = new Size(235, 27);
             Nombre.TabIndex = 7;
