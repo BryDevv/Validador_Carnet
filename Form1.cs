@@ -17,18 +17,44 @@ namespace Validador_Carnet
         public Form1()
         {
             InitializeComponent();
-            
+
+
+            btnNavAgregar.Click += (s, e) =>
+            {
+                tabControl1.SelectedIndex = 0;
+                HighlightButton(btnNavAgregar);
+            };
+            btnNavListado.Click += (s, e) =>
+            {
+                tabControl1.SelectedIndex = 1;
+                HighlightButton(btnNavListado);
+            };
+            Clear.Click += (s, e) =>
+            {
+                Nombre.Text = string.Empty;
+                No.Text = string.Empty;
+                Novalido.Visible = false;
+            };
+
+            HighlightButton(btnNavAgregar); // Initial state
             ActualizarGrid();
         }
 
-        
+        private void HighlightButton(Button activeBtn)
+        {
+            btnNavAgregar.BackColor = Color.FromArgb(0, 64, 0);
+            btnNavListado.BackColor = Color.FromArgb(0, 64, 0);
+            activeBtn.BackColor = Color.FromArgb(0, 100, 0);
+        }
+
+
         private void ActualizarGrid()
         {
             historial.Clear();
 
             if (File.Exists("Historial.txt"))
             {
-                
+
                 using (StreamReader reader = new StreamReader("Historial.txt"))
                 {
                     string linea;
@@ -47,16 +73,16 @@ namespace Validador_Carnet
                     }
                 }
 
-              
+
                 dataGridView1.DataSource = null;
                 dataGridView1.DataSource = historial;
             }
         }
 
-        
+
         public void Guardar(string texto)
         {
-            
+
             using (StreamWriter writer = new StreamWriter("Historial.txt", true))
             {
                 writer.WriteLine(texto);
@@ -76,7 +102,7 @@ namespace Validador_Carnet
             if (No.Text.Length != 9)
             {
                 Novalido.Visible = true;
-                Novalido.Text = "Número de carné no válido. Debe contener 9 dígitos.";
+                Novalido.Text = $"NÃºmero de carnÃ© no valido. Debe contener 9 dÃ­gitos.";
                 No.Text = string.Empty;
                 return;
             }
@@ -84,7 +110,7 @@ namespace Validador_Carnet
             if (!No.Text.All(char.IsDigit))
             {
                 Novalido.Visible = true;
-                Novalido.Text = "El carné solo debe contener números.";
+                Novalido.Text = $"El carnÃ© solo debe contener nÃºmeros.";
                 No.Text = string.Empty;
                 return;
             }
@@ -95,7 +121,7 @@ namespace Validador_Carnet
             if (AnioC > AnioC_Max || AnioC < 1950)
             {
                 Novalido.Visible = true;
-                Novalido.Text = "Carné no válido por el año.";
+                Novalido.Text = $"CarnÃ© no valido por el aÃ±o.";
                 No.Text = string.Empty;
                 No.Focus();
                 return;
@@ -123,13 +149,13 @@ namespace Validador_Carnet
                 suma = suma + numint[i] * vectorC[i];
             }
 
-           
+
             d = 10 - (suma % 10) % 10;
             string nuevoCarnet = No.Text + d.ToString();
 
-            MessageBox.Show("El dígito verificador es: " + d + "\n\nEl nuevo Carné es: " + nuevoCarnet);
+            MessageBox.Show($"El dÃ­gito verificador es: " + d + "\n\nEl nuevo CarnÃ© es: " + nuevoCarnet);
 
-          
+
             string datosParaArchivo = $"{Nombre.Text},{nuevoCarnet}";
             Guardar(datosParaArchivo);
             ActualizarGrid();
@@ -137,16 +163,21 @@ namespace Validador_Carnet
 
         private void Generar_Click(object sender, EventArgs e)
         {
-           
+
             correcto();
         }
 
-         
+
         private void NoCarne_TextChanged(object sender, EventArgs e) { }
         private void label3_Click(object sender, EventArgs e) { }
         private void tabPage1_Click(object sender, EventArgs e) { }
         private void pictureBox1_Click(object sender, EventArgs e) { }
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
         private void button1_Click(object sender, EventArgs e) { }
+
+        private void btnNavListado_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

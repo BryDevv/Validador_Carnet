@@ -63,6 +63,16 @@ namespace Validador_Carnet.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Variaciones_de_Logotipo_06 {
+            get {
+                object obj = ResourceManager.GetObject("Variaciones de Logotipo-06", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Variaciones_de_Logotipo_Mesa_de_trabajo_1__1_ {
             get {
                 object obj = ResourceManager.GetObject("Variaciones de Logotipo_Mesa de trabajo 1 (1)", resourceCulture);
